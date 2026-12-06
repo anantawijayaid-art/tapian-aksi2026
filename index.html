@@ -179,8 +179,9 @@ function sim(){const v=id=>{const t=document.getElementById(id).value;return t==
 Promise.all([fetch('data/sekolah.json').then(r=>r.json()),fetch('data/batas.json').then(r=>r.json()),fetch('data/ringkasan.json').then(r=>r.json())]).then(([S,B,R])=>{
  document.getElementById('tgl').textContent=R.tanggal_ambil;
  const map=L.map('peta',{preferCanvas:true}).setView([-0.6,100.2],9);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap, &copy; CARTO',maxZoom:18}).addTo(map);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19,opacity:.55}).addTo(map);
  L.geoJSON(B,{style:f=>({color:'#15305C',weight:f.properties.fokus?1.6:0.6,fillOpacity:f.properties.fokus?0.04:0,opacity:f.properties.fokus?0.9:0.4})}).bindTooltip(l=>l.feature.properties.nama,{sticky:true}).addTo(map);
+ try{map.fitBounds(L.geoJSON({type:'FeatureCollection',features:B.features.filter(f=>f.properties.fokus)}).getBounds(),{padding:[10,10]})}catch(e){}
  const lg=L.control({position:'bottomright'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='<b>Kelas bahaya</b><br>'+Object.keys(WARNA).map(k=>`<span class="dot" style="background:${WARNA[k]}"></span>${NAMA[k]}`).join('<br>');return d};lg.addTo(map);
  const jen=[...new Set(S.map(s=>s.bentuk))].sort();
  document.getElementById('fJenjang').innerHTML=jen.map(j=>`<label><input type="checkbox" value="${j}" checked>${j}</label>`).join('');

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAPIAN | Skrining Spasial Lokasi Revitalisasi Sekolah Pascabanjir Sumatera Barat</title>
+<meta name="description" content="Purwarupa TAPIAN: skrining spasial calon penerima revitalisasi sekolah terhadap indeks bahaya banjir InaRISK dan riwayat kerusakan, Kota Padang, Padang Pariaman, dan Agam.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#15305C;--merah:#A31621;--biru:#2F6DB5;--teks:#1F2329;--abu:#5F6672;--garis:#DADDE3;--kartu:#F1F2F4;
+--hijau:#2E9E4F;--kuning:#D98E04;--bahaya:#D93A3A;--T:#D93A3A;--S:#D98E04;--R:#2E9E4F;--N:#8A93A3}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--teks);background:#fff;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:28px 6vw 22px}
+header .tag{display:inline-block;background:var(--merah);font-size:12px;font-weight:600;padding:3px 10px;border-radius:3px;letter-spacing:.04em}
+header h1{margin:10px 0 4px;font-size:clamp(24px,3.4vw,38px);letter-spacing:.02em}
+header p{margin:0;max-width:880px;opacity:.92;font-size:15px}
+header em{font-style:italic}
+nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--garis);padding:0 6vw;display:flex;gap:22px;overflow-x:auto}
+nav a{color:var(--navy);text-decoration:none;font-weight:600;font-size:14px;padding:12px 0;white-space:nowrap;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--merah)}
+main{padding:0 6vw 40px}
+section{padding:30px 0 10px;border-bottom:1px solid var(--garis)}
+h2{color:var(--navy);font-size:22px;margin:0 0 6px}
+h2 small{display:block;color:var(--abu);font-weight:400;font-size:14px;margin-top:2px}
+.grid{display:grid;grid-template-columns:320px 1fr;gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--kartu);border-radius:8px;padding:14px 16px}
+.panel h3{margin:0 0 8px;font-size:15px;color:var(--navy)}
+label{font-size:13px;font-weight:500;display:block;margin:10px 0 3px}
+select,input[type=text],input[type=number]{width:100%;font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--garis);border-radius:5px;background:#fff}
+.cek{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px}
+.cek label{display:flex;align-items:center;gap:5px;margin:0;font-weight:400}
+#peta{height:600px;border-radius:8px;border:1px solid var(--garis)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px;border:1px solid #fff;box-shadow:0 0 0 1px #0003}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.stat div{background:#fff;border-radius:6px;padding:8px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--navy)}
+.stat span{font-size:11px;color:var(--abu)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0}
+th{background:var(--navy);color:#fff;text-align:left;padding:7px 8px;font-weight:600}
+td{padding:6px 8px;border-bottom:1px solid var(--garis)}
+.badge{display:inline-block;padding:2px 9px;border-radius:12px;color:#fff;font-weight:600;font-size:12px}
+.HIJAU{background:var(--hijau)}.KUNING{background:var(--kuning)}.MERAH{background:var(--bahaya)}
+.hasil{margin-top:14px;padding:14px;border-radius:8px;color:#fff;font-weight:600;font-size:18px;text-align:center}
+.hasil small{display:block;font-weight:400;font-size:13px;margin-top:4px}
+.sumber{font-size:12px;color:var(--abu);background:var(--kartu);border-left:3px solid #9aa1ad;padding:6px 10px;margin:10px 0}
+.kartu3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:10px}
+.kartu3 .panel{border-top:4px solid var(--navy)}
+.bar{height:16px;border-radius:3px;display:flex;overflow:hidden;margin:4px 0 2px}
+.bar i{display:block;height:100%}
+footer{padding:22px 6vw;color:var(--abu);font-size:12.5px}
+a{color:var(--biru)}
+.legend{background:#fff;padding:8px 10px;border-radius:6px;font-size:12px;line-height:1.7;box-shadow:0 1px 4px #0003}
+.muted{color:var(--abu);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">PURWARUPA • AKSI 2026 • SUBTEMA PENDIDIKAN</span>
+  <h1>TAPIAN</h1>
+  <p><em>Sekali aia gadang, sekali tapian baraliah.</em> Skrining spasial lokasi revitalisasi sekolah untuk pemerataan akses pendidikan pascabanjir Sumatera Barat. Purwarupa ini menunjukkan cara TAPIAN membaca koordinat sekolah, indeks bahaya banjir InaRISK, dan riwayat kerusakan menjadi rekomendasi warna sebelum dana revitalisasi dibelanjakan.</p>
+</header>
+<nav>
+  <a href="#peta-sec">Peta 1.912 Sekolah</a>
+  <a href="#sim">Simulator TAPIAN-Putus</a>
+  <a href="#validasi">Validasi 12 Sekolah</a>
+  <a href="#ringkas">Ringkasan per Daerah</a>
+  <a href="#metode">Metode &amp; Batas</a>
+  <a href="#sumber">Sumber Data</a>
+</nav>
+<main>
+
+<section id="peta-sec">
+  <h2>Modul TAPIAN-Peta<small>1.912 SD, SMP, SMA, SMK, SLB, dan madrasah di Kota Padang, Kab. Padang Pariaman, dan Kab. Agam</small></h2>
+  <div class="grid">
+    <div class="panel">
+      <h3>Saring</h3>
+      <label for="fKab">Daerah</label>
+      <select id="fKab"><option value="">Ketiga daerah</option><option>Padang</option><option>PadangPariaman</option><option>Agam</option></select>
+      <label for="fCari">Cari nama atau NPSN</label>
+      <input id="fCari" type="text" placeholder="mis. SDN 49 atau 10304665">
+      <label>Kelas bahaya (maks. banjir dan banjir bandang)</label>
+      <div class="cek" id="fKelas">
+        <label><input type="checkbox" value="T" checked><span class="dot" style="background:var(--T)"></span>Tinggi</label>
+        <label><input type="checkbox" value="S" checked><span class="dot" style="background:var(--S)"></span>Sedang</label>
+        <label><input type="checkbox" value="R" checked><span class="dot" style="background:var(--R)"></span>Rendah</label>
+        <label><input type="checkbox" value="N" checked><span class="dot" style="background:var(--N)"></span>Di luar zona</label>
+      </div>
+      <label>Jenjang</label>
+      <div class="cek" id="fJenjang"></div>
+      <div class="stat" id="stat"></div>
+      <p class="muted" style="margin-top:10px">Klik titik untuk melihat indeks dan warna TAPIAN bila sekolah itu tercatat rusak. Sekolah bertanda cincin hitam adalah 12 sekolah rusak yang dipakai untuk validasi.</p>
+    </div>
+    <div><div id="peta" role="region" aria-label="Peta sekolah dan kelas bahaya banjir"></div>
+      <div class="sumber">Sumber: Kemendikdasmen Data Referensi (2026) untuk koordinat; BNPB InaRISK (2026) indeks bahaya banjir dan banjir bandang; batas wilayah GADM v4.1; olahan penulis.</div></div>
+  </div>
+</section>
+
+<section id="sim">
+  <h2>Modul TAPIAN-Putus<small>Masukkan indeks InaRISK dan riwayat kerusakan untuk melihat rekomendasi warna</small></h2>
+  <div class="grid">
+    <div class="panel">
+      <label for="sB">Indeks bahaya banjir (0–1, kosongkan bila NoData)</label><input id="sB" type="number" min="0" max="1" step="0.001" value="0.494">
+      <label for="sBB">Indeks bahaya banjir bandang (0–1, kosongkan bila NoData)</label><input id="sBB" type="number" min="0" max="1" step="0.001" value="0.971">
+      <label for="sJ">Riwayat kerusakan (TAPIAN-Jejak)</label>
+      <select id="sJ"><option value="0">Tidak tercatat rusak</option><option value="1" selected>Rusak pada banjir terakhir</option><option value="2">Rusak berulang (≥2 kejadian)</option></select>
+      <div id="sOut"></div>
+    </div>
+    <div class="panel" style="background:#fff;border:1px solid var(--garis)">
+      <h3>Aturan keputusan</h3>
+      <table>
+        <tr><th>Warna</th><th>Syarat</th><th>Tindak lanjut</th></tr>
+        <tr><td><span class="badge MERAH">Merah</span></td><td>Kelas bahaya tinggi dan rusak, atau rusak berulang</td><td>Kajian relokasi, TAPIAN-Lahan dimulai bersamaan dengan perencanaan</td></tr>
+        <tr><td><span class="badge KUNING">Kuning</span></td><td>Kelas bahaya minimal sedang, atau rusak di luar zona bahaya InaRISK</td><td>Bangun di tempat dengan adaptasi, misalnya meninggikan tapak (PP 21/2008 Pasal 75 ayat (1) huruf d)</td></tr>
+        <tr><td><span class="badge HIJAU">Hijau</span></td><td>Selain kedua kondisi di atas</td><td>Bangun di tempat</td></tr>
+      </table>
+      <p class="muted">Kelas: tinggi ≥ 0,667; sedang 0,334–0,666; rendah &lt; 0,334; di luar zona = NoData pada kedua layer. Warna adalah rekomendasi, bukan vonis. Dinas Pendidikan dan BPBD memverifikasinya di lapangan sebelum Kemendikdasmen menetapkan skema pembangunan. Indeks kosong tidak pernah dibaca aman.</p>
+    </div>
+  </div>
+</section>
+
+<section id="validasi">
+  <h2>Validasi pada 12 sekolah yang rusak<small>SD dan SMP di Kota Padang yang dilaporkan rusak pada banjir November 2025</small></h2>
+  <div id="valTab"></div>
+  <div class="sumber">Sumber: daftar sekolah rusak dari Mulyana (2025, Kompas TV, mengutip Pemkot Padang); koordinat Kemendikdasmen (2026); indeks BNPB InaRISK (2026); olahan penulis. Dua sekolah lain dari daftar dikeluarkan karena koordinat tidak valid atau nama tidak ditemukan.</div>
+  <div class="kartu3" id="valKartu"></div>
+</section>
+
+<section id="ringkas">
+  <h2>Ringkasan per daerah<small>Dihitung langsung dari data pada peta di atas</small></h2>
+  <div id="ringTab"></div>
+</section>
+
+<section id="metode">
+  <h2>Metode dan batas</h2>
+  <div class="kartu3">
+    <div class="panel"><h3>1 · TAPIAN-Peta</h3>Koordinat Dapodik setiap calon penerima dicocokkan dengan indeks bahaya banjir dan banjir bandang InaRISK melalui layanan <em>ImageServer identify</em> BNPB. Kelas sekolah adalah nilai tertinggi dari dua indeks.</div>
+    <div class="panel"><h3>2 · TAPIAN-Jejak</h3>Riwayat kerusakan dari Dinas Pendidikan ditambahkan karena peta terbukti melewatkan sekolah rusak. Dalam uji Padang, 2 dari 12 sekolah rusak berada di luar zona bahaya.</div>
+    <div class="panel"><h3>3 · TAPIAN-Putus</h3>Dua lapis itu diubah menjadi warna hijau, kuning, atau merah. Ambang sedang dipakai karena ambang tinggi hanya menangkap 2 dari 12 sekolah rusak.</div>
+    <div class="panel"><h3>4 · TAPIAN-Lahan</h3>Sekolah merah masuk musyawarah lahan pengganti bersama KAN dan Pemerintahan Nagari (Perda Sumbar 7/2023 Pasal 11 ayat (1)), ditambah penelusuran tanah barang milik daerah yang menganggur untuk dialihkan status penggunaannya (PP 27/2014 Pasal 21 ayat (1)).</div>
+  </div>
+  <p class="muted" style="margin-top:14px"><b>Batas yang diakui.</b> Indeks InaRISK bertitik buta, validasi baru 12 sekolah, koordinat Dapodik sebagian tidak valid, dan mutu pembelajaran tidak diukur. Koordinat dihitung tidak valid bila kosong atau berada di luar kotak batas Sumatera Barat. Purwarupa ini adalah alat bantu kajian, bukan keputusan resmi pemerintah.</p>
+</section>
+
+<section id="sumber">
+  <h2>Sumber data</h2>
+  <ul class="muted">
+    <li>Kementerian Pendidikan Dasar dan Menengah. (2026). <em>Data referensi satuan pendidikan</em>. https://referensi.data.kemendikdasmen.go.id</li>
+    <li>Badan Nasional Penanggulangan Bencana. (2026). <em>InaRISK: Indeks bahaya banjir dan banjir bandang</em>. https://gis.bnpb.go.id/server/rest/services/inarisk</li>
+    <li>GADM. (2022). <em>Database of Global Administrative Areas v4.1</em>. https://gadm.org</li>
+    <li>Mulyana, D. (2025). Daftar 22 sekolah yang rusak terdampak banjir bandang di Padang. <em>Kompas TV</em>.</li>
+    <li>Peraturan Daerah Provinsi Sumatera Barat Nomor 7 Tahun 2023 tentang Tanah Ulayat; Peraturan Pemerintah Nomor 27 Tahun 2014; Peraturan Pemerintah Nomor 21 Tahun 2008; Permendikbud Nomor 33 Tahun 2019.</li>
+  </ul>
+  <p class="muted">Data diambil pada <span id="tgl"></span>. Unduh data: <a href="data/sekolah.csv">sekolah.csv</a> · <a href="data/sekolah.json">sekolah.json</a> · <a href="data/ringkasan.json">ringkasan.json</a></p>
+</section>
+</main>
+<footer>Purwarupa pendamping esai “TAPIAN” untuk AKSI 2026 (Penakel BEM FIP KM UNP). Disusun oleh I Dewa Putu Sanjaya Ditha, D-IV Manajemen Aset Publik, PKN STAN. Kode dirilis dengan lisensi MIT; data mengikuti ketentuan pemiliknya.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const WARNA={T:'#D93A3A',S:'#D98E04',R:'#2E9E4F',N:'#8A93A3'};
+const NAMA={T:'Tinggi',S:'Sedang',R:'Rendah',N:'Di luar zona'};
+const KAB={Padang:'Kota Padang',PadangPariaman:'Kab. Padang Pariaman',Agam:'Kab. Agam'};
+function kelas(a,b){const xs=[a,b].filter(x=>x!==null&&x!==undefined&&x!==''&&!isNaN(x));if(!xs.length)return'N';const m=Math.max(...xs);return m>=0.667?'T':(m>=0.334?'S':'R')}
+function warna(a,b,jejak){const k=kelas(a,b);if((k==='T'&&jejak>=1)||jejak>=2)return'MERAH';if(k==='S'||k==='T'||(k==='N'&&jejak>=1))return'KUNING';return'HIJAU'}
+function fmt(x){return x===null||x===undefined?'NoData':(+x).toFixed(3).replace('.',',')}
+function pct(a,b){return b?(a/b*100).toFixed(1).replace('.',',')+'%':'–'}
+
+// simulator
+function sim(){const v=id=>{const t=document.getElementById(id).value;return t===''?null:+t};
+ const a=v('sB'),b=v('sBB'),j=+document.getElementById('sJ').value,k=kelas(a,b),w=warna(a,b,j);
+ const ket={MERAH:'Kaji relokasi dan buka TAPIAN-Lahan sejak awal',KUNING:'Bangun di tempat dengan adaptasi tapak',HIJAU:'Bangun di tempat'}[w];
+ document.getElementById('sOut').innerHTML=`<div class="hasil ${w}">${w}<small>Kelas bahaya ${NAMA[k]} · ${ket}</small></div>`}
+['sB','sBB','sJ'].forEach(i=>document.getElementById(i).addEventListener('input',sim));sim();
+
+Promise.all([fetch('data/sekolah.json').then(r=>r.json()),fetch('data/batas.json').then(r=>r.json()),fetch('data/ringkasan.json').then(r=>r.json())]).then(([S,B,R])=>{
+ document.getElementById('tgl').textContent=R.tanggal_ambil;
+ const map=L.map('peta',{preferCanvas:true}).setView([-0.6,100.2],9);
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap, &copy; CARTO',maxZoom:18}).addTo(map);
+ L.geoJSON(B,{style:f=>({color:'#15305C',weight:f.properties.fokus?1.6:0.6,fillOpacity:f.properties.fokus?0.04:0,opacity:f.properties.fokus?0.9:0.4})}).bindTooltip(l=>l.feature.properties.nama,{sticky:true}).addTo(map);
+ const lg=L.control({position:'bottomright'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='<b>Kelas bahaya</b><br>'+Object.keys(WARNA).map(k=>`<span class="dot" style="background:${WARNA[k]}"></span>${NAMA[k]}`).join('<br>');return d};lg.addTo(map);
+ const jen=[...new Set(S.map(s=>s.bentuk))].sort();
+ document.getElementById('fJenjang').innerHTML=jen.map(j=>`<label><input type="checkbox" value="${j}" checked>${j}</label>`).join('');
+ const layer=L.layerGroup().addTo(map);
+ const VAL=new Set(R.validasi.map(v=>v.npsn));
+ function draw(){layer.clearLayers();const kab=fKab.value,q=fCari.value.trim().toLowerCase();
+  const kel=[...document.querySelectorAll('#fKelas input:checked')].map(x=>x.value),jj=[...document.querySelectorAll('#fJenjang input:checked')].map(x=>x.value);
+  const vis=S.filter(s=>s.valid&&(!kab||s.kab===kab)&&kel.includes(s.kelas)&&jj.includes(s.bentuk)&&(!q||s.nama.toLowerCase().includes(q)||s.npsn.includes(q)));
+  vis.forEach(s=>{const m=L.circleMarker([s.lat,s.lon],{radius:VAL.has(s.npsn)?7:4,color:VAL.has(s.npsn)?'#000':'#fff',weight:VAL.has(s.npsn)?2:0.6,fillColor:WARNA[s.kelas],fillOpacity:.9});
+   const wr=warna(s.hb,s.hbb,1);
+   m.bindPopup(`<b>${s.nama}</b><br>NPSN ${s.npsn} · ${s.bentuk} ${s.status.toLowerCase()}<br>${KAB[s.kab]}<br>Indeks banjir: ${fmt(s.hb)}<br>Indeks banjir bandang: ${fmt(s.hbb)}<br>Kelas: <b style="color:${WARNA[s.kelas]}">${NAMA[s.kelas]}</b><br>Bila tercatat rusak: <span class="badge ${wr}">${wr}</span>${VAL.has(s.npsn)?'<br><i>Sekolah validasi (rusak 2025)</i>':''}`);layer.addLayer(m)});
+  const c=k=>vis.filter(s=>s.kelas===k).length;
+  document.getElementById('stat').innerHTML=`<div><b>${vis.length}</b><span>tampil</span></div><div><b>${c('T')}</b><span>tinggi</span></div><div><b>${c('S')}</b><span>sedang</span></div><div><b>${c('N')}</b><span>luar zona</span></div>`;
+  if(q&&vis.length===1)map.setView([vis[0].lat,vis[0].lon],15)}
+ const fKab=document.getElementById('fKab'),fCari=document.getElementById('fCari');
+ [fKab,fCari].forEach(e=>e.addEventListener('input',draw));document.querySelectorAll('#fKelas,#fJenjang').forEach(e=>e.addEventListener('change',draw));draw();
+
+ // validasi
+ document.getElementById('valTab').innerHTML='<table><tr><th>Sekolah</th><th>NPSN</th><th>Indeks banjir</th><th>Indeks banjir bandang</th><th>Kelas</th><th>Warna TAPIAN</th></tr>'+R.validasi.map(v=>{const k=kelas(v.hb,v.hbb),w=warna(v.hb,v.hbb,1);return `<tr><td>${v.nama}</td><td>${v.npsn}</td><td>${fmt(v.hb)}</td><td>${fmt(v.hbb)}</td><td><span class="dot" style="background:${WARNA[k]}"></span>${NAMA[k]}</td><td><span class="badge ${w}">${w}</span></td></tr>`}).join('')+'</table>';
+ const vk=R.validasi.map(v=>kelas(v.hb,v.hbb)),n=vk.length,cnt=k=>vk.filter(x=>x===k).length;
+ document.getElementById('valKartu').innerHTML=`<div class="panel"><h3>Ambang tinggi</h3>Menangkap <b>${cnt('T')} dari ${n}</b> sekolah rusak (${pct(cnt('T'),n)})</div><div class="panel"><h3>Ambang sedang</h3>Menangkap <b>${cnt('T')+cnt('S')} dari ${n}</b> sekolah rusak (${pct(cnt('T')+cnt('S'),n)})</div><div class="panel"><h3>Titik buta</h3><b>${cnt('N')} dari ${n}</b> sekolah rusak berada di luar zona bahaya InaRISK, sehingga TAPIAN-Jejak diperlukan</div>`;
+
+ // ringkasan
+ const rows=R.per_daerah.map(d=>{const v=d.n-d.inv,seg=['T','S','R','N'].map(k=>`<i style="width:${d[k]/v*100}%;background:${WARNA[k]}" title="${NAMA[k]} ${d[k]}"></i>`).join('');
+  return `<tr><td>${KAB[d.kab]||d.kab}</td><td>${d.n}</td><td>${d.inv} (${pct(d.inv,d.n)})</td><td>${d.T}</td><td>${d.S}</td><td>${d.R}</td><td>${d.N}</td><td>${pct(d.T+d.S,v)}</td><td style="min-width:140px"><div class="bar">${seg}</div></td></tr>`}).join('');
+ document.getElementById('ringTab').innerHTML='<table><tr><th>Daerah</th><th>Sekolah</th><th>Koordinat tidak valid</th><th>Tinggi</th><th>Sedang</th><th>Rendah</th><th>Luar zona</th><th>Sedang + tinggi</th><th>Komposisi</th></tr>'+rows+'</table>';
+});
+</script>
+</body>
+</html>

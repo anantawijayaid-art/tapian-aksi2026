@@ -1,0 +1,124 @@
+{
+ "tanggal_ambil": "6 Desember 2026",
+ "sumber": {
+  "koordinat": "Kemendikdasmen Data Referensi (referensi.data.kemendikdasmen.go.id)",
+  "bahaya": "BNPB InaRISK ImageServer INDEKS_BAHAYA_BANJIR dan INDEKS_BAHAYA_BANJIRBANDANG",
+  "batas": "GADM v4.1"
+ },
+ "aturan_kelas": "T>=0,667; S 0,334-0,666; R<0,334; N=NoData kedua layer; tidak valid = koordinat kosong atau di luar kotak lat -3,6..1,0 lon 98,5..101,95",
+ "per_daerah": [
+  {
+   "kab": "Padang",
+   "n": 640,
+   "inv": 23,
+   "T": 131,
+   "S": 207,
+   "R": 27,
+   "N": 252
+  },
+  {
+   "kab": "PadangPariaman",
+   "n": 586,
+   "inv": 22,
+   "T": 33,
+   "S": 88,
+   "R": 18,
+   "N": 425
+  },
+  {
+   "kab": "Agam",
+   "n": 686,
+   "inv": 19,
+   "T": 139,
+   "S": 34,
+   "R": 6,
+   "N": 488
+  }
+ ],
+ "validasi": [
+  {
+   "npsn": "10304058",
+   "nama": "SD Negeri 16 Air Tawar Timur",
+   "hb": 0.555556,
+   "hbb": null,
+   "kelas": "S"
+  },
+  {
+   "npsn": "10304102",
+   "nama": "SD NEGERI 28 AIR TAWAR TIMUR",
+   "hb": 0.555556,
+   "hbb": null,
+   "kelas": "S"
+  },
+  {
+   "npsn": "10304017",
+   "nama": "SDIT NURUL IKHLAS",
+   "hb": 0.555556,
+   "hbb": 0.291513,
+   "kelas": "S"
+  },
+  {
+   "npsn": "10304573",
+   "nama": "SD NEGERI 14 TABING BANDA GADANG",
+   "hb": 0.419753,
+   "hbb": null,
+   "kelas": "S"
+  },
+  {
+   "npsn": "70025214",
+   "nama": "SMP Swasta Islam Terpadu Internasional Al Amin",
+   "hb": 0.703704,
+   "hbb": 0.65226,
+   "kelas": "T"
+  },
+  {
+   "npsn": "10304546",
+   "nama": "SD NEGERI 12 KAMPUNG LAPAI",
+   "hb": 0.555556,
+   "hbb": 0.657346,
+   "kelas": "S"
+  },
+  {
+   "npsn": "10304121",
+   "nama": "SD NEGERI 33 KALUMBUK",
+   "hb": null,
+   "hbb": null,
+   "kelas": "N"
+  },
+  {
+   "npsn": "10304119",
+   "nama": "SD NEGERI 32 KURANJI",
+   "hb": null,
+   "hbb": 0.5,
+   "kelas": "S"
+  },
+  {
+   "npsn": "10304597",
+   "nama": "SD NEGERI 20 DADOK TUNGGUL HITAM",
+   "hb": 0.555556,
+   "hbb": 0.17263,
+   "kelas": "S"
+  },
+  {
+   "npsn": "10304665",
+   "nama": "SD NEGERI 49 BATANG KABUNG",
+   "hb": 0.493827,
+   "hbb": 0.971093,
+   "kelas": "T"
+  },
+  {
+   "npsn": "69921131",
+   "nama": "SMP Islam Darul Quran",
+   "hb": 0.587302,
+   "hbb": 0.603262,
+   "kelas": "S"
+  },
+  {
+   "npsn": "10304492",
+   "nama": "SD NEGERI 04 BARINGIN",
+   "hb": null,
+   "hbb": null,
+   "kelas": "N"
+  }
+ ]
+}
